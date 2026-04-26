@@ -1,0 +1,75 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "redflow-xhs"
+version = "0.1.0"
+description = "Markdown to Xiaohongshu card images with optional publishing helpers"
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.9"
+authors = [
+    { name = "RedFlow Contributors" },
+]
+keywords = [
+    "xiaohongshu", "redbook", "card", "image", "markdown",
+    "content-pipeline", "social-media", "pillow",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Intended Audience :: End Users/Desktop",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Multimedia :: Graphics",
+    "Topic :: Text Processing :: Markup :: Markdown",
+]
+dependencies = [
+    "Pillow>=10.0",
+    "PyYAML>=6.0",
+]
+
+[project.optional-dependencies]
+fast = ["numpy>=1.20"]
+publish = [
+    "python-dotenv>=1.0.0",
+    "requests>=2.28.0",
+    "xhs>=0.2.13",
+]
+all = [
+    "numpy>=1.20",
+    "python-dotenv>=1.0.0",
+    "requests>=2.28.0",
+    "xhs>=0.2.13",
+]
+dev = [
+    "pytest>=7.0",
+    "ruff>=0.4",
+]
+
+[project.urls]
+Homepage = "https://github.com/wp-a/redflow-xhs"
+Repository = "https://github.com/wp-a/redflow-xhs"
+Issues = "https://github.com/wp-a/redflow-xhs/issues"
+
+[project.scripts]
+redflow = "redflow.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["redflow*"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py39"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
